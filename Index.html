@@ -10,11 +10,17 @@
     <textarea> id="dataInput" rows="8" cols="50"></textarea>
     <button> onclick="checkData()">Check Data</button>
 <script>
+  
 function checkData() {
   
 let data = document.getElementById("dataInput").value;
   
-  alert(data);
+  let rows = data.trim().split("\n"); 
+
+  let totalRecords = rows.length; 
+
+  alert ("Total Records: " + totalRecords); 
+  
 }
   
 </script>
