@@ -14,10 +14,16 @@
 function checkData() {
   
 let data = document.getElementById("dataInput").value;
-  
+  if (data.trim() === "") {
+    alert("Please enter data.");
+    return;
+  }
   let rows = data.trim().split("\n"); 
 
   let totalRecords = rows.length; 
+  let missingValues = 0;
+  let duplicateIDs = 0;
+  let seenIDs = new Set();
 
   alert ("Total Records: " + totalRecords); 
   
