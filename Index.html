@@ -19,11 +19,15 @@ let data = document.getElementById("dataInput").value;
     return;
   }
   let rows = data.trim().split("\n"); 
+  .filter(row => row.trim() !=="");
 
   let totalRecords = rows.length; 
   let missingValues = 0;
   let duplicateIDs = 0;
   let seenIDs = new Set();
+  for (let row of rows) {
+    let columns = row.split(",");
+    let id = columns [0].trim();
 
   alert ("Total Records: " + totalRecords); 
   
