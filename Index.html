@@ -18,7 +18,7 @@ let data = document.getElementById("dataInput").value;
     alert("Please enter data.");
     return;
   }
-  let rows = data.trim().split("\n"); 
+  let rows = data.trim().split("\n") 
   .filter(row => row.trim() !=="");
 
   let totalRecords = rows.length; 
@@ -29,10 +29,20 @@ let data = document.getElementById("dataInput").value;
     let columns = row.split(",");
     let id = columns [0].trim();
 
-  alert ("Total Records: " + totalRecords); 
+    // Missing value validation
+    if (columns.length < 2 ||
+        columns.some(value => value.trim() === "")) {
+      missingValues++;
+    }
+    }
+  
+    alert(
+    "Total Records: " + totalRecords +
+    "\nMissing Value Records: " + missingValues
+);
   
 }
   
 </script>
-  </body>
+</body>
 </html>
