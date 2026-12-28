@@ -34,11 +34,22 @@ let data = document.getElementById("dataInput").value;
         columns.some(value => value.trim() === "")) {
         missingValues++;
     }
+    
+    // Duplicate ID validation
+    if (id !== "") {
+        if (seenIDs.has(id)) {
+            duplicateIDs++;
+        } else {
+            seenIDs.add(id);
+        }
+    }
+
 }
 
 alert(
     "Total Records: " + totalRecords +
-    "\nMissing Value Records: " + missingValues
+    "\nMissing Value Records: " + missingValues +
+  "\nDuplicate IDs: " duplicateIDs
 );
 
 }
