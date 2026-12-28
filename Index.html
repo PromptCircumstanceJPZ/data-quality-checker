@@ -32,16 +32,17 @@ let data = document.getElementById("dataInput").value;
     // Missing value validation
     if (columns.length < 2 ||
         columns.some(value => value.trim() === "")) {
-      missingValues++;
+        missingValues++;
     }
-    }
-  
-    alert(
+}
+
+alert(
     "Total Records: " + totalRecords +
     "\nMissing Value Records: " + missingValues
 );
-  
+
 }
+
   
 </script>
 </body>
